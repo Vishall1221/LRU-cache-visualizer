@@ -23,4 +23,9 @@ public class CacheSocketPublisher {
     public void broadcastLog(Object log) {
         messagingTemplate.convertAndSend("/topic/logs", log);
     }
+
+    public void broadcastOnlineCount(int count) {
+        messagingTemplate.convertAndSend("/topic/online", count);
+    }
+
 }
