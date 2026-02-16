@@ -1,11 +1,14 @@
-FROM eclipse-temurin:17-jdk-alpine
-
+# ---- Build Stage ----
+FROM eclipse-temurin:17-jdk-alpine AS build
 WORKDIR /app
-
 COPY . .
-
+RUN chmod +x mvnw
 RUN ./mvnw clean package -DskipTests
 
-EXPOSE 8080
+# ---- Run Stage ----
+FROM eclipse-temurin:17-jre-alpine
+WORKDIR /app
+COPY --from=build /app/target/*.jar app.jar
 
-CMD ["sh", "-c", "java -jar target/*.jar"]
+EXPOSE 8080
+CMD ["java", "-jar", "app.jar"]
